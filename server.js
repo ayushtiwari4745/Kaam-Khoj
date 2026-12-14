@@ -1,0 +1,13 @@
+const express = require('express');
+const fs = require('fs');
+fs.mkdirSync('uploads', { recursive: true });
+const app = express();
+app.use(express.json());
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/jobs', require('./routes/jobs'));
+app.use('/api/applications', require('./routes/applications'));
+app.use('/api/admin', require('./routes/admin'));
+app.use(express.static('public'));
+app.use((err, req, res, next) => res.status(400).json({ error: err.message }));
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Kaam Khoj is running: http://localhost:${PORT}`));
